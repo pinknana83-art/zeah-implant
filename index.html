@@ -645,7 +645,7 @@ section {
           </div>
           <div class="field">
             <label for="cPhone">연락처</label>
-            <input id="cPhone" name="entry.342755542" type="tel" placeholder="예: 010-1234-5678" required>
+            <input id="cPhone" name="entry.342755542" type="tel" inputmode="numeric" maxlength="13" placeholder="예: 010-1234-5678" required>
           </div>
           <div class="field">
             <label for="cTime">희망 상담 시간</label>
@@ -732,8 +732,29 @@ refreshCheck();
 
 const form = document.getElementById('consultForm');
 const formMsg = document.getElementById('formMsg');
+const phoneInput = document.getElementById('cPhone');
 const submitBtn = form.querySelector('button[type="submit"]');
 const SUBMIT_LABEL = submitBtn ? submitBtn.textContent : '무료 상담 예약하기';
+
+function formatKoreanPhone(raw) {
+  const digits = raw.replace(/\D/g, '').slice(0, 11);
+  if (digits.startsWith('02')) {
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 5) return digits.slice(0, 2) + '-' + digits.slice(2);
+    if (digits.length <= 9) return digits.slice(0, 2) + '-' + digits.slice(2, 5) + '-' + digits.slice(5);
+    return digits.slice(0, 2) + '-' + digits.slice(2, 6) + '-' + digits.slice(6, 10);
+  }
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return digits.slice(0, 3) + '-' + digits.slice(3);
+  if (digits.length <= 10) return digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
+  return digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7, 11);
+}
+
+if (phoneInput) {
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = formatKoreanPhone(phoneInput.value);
+  });
+}
 
 // 구글 폼 「제아치과 만 65세 이상 임플란트 무료 상담 신청」 응답 엔드포인트
 const FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScEaz6EFtKp8FHUdKi3rUf-YxOEyaEFQn1HA7FrkjbsF0801g/formResponse';
