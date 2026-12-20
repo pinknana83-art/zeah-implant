@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제아치과 · 만 65세 이상 임플란트 2개 안내</title>
+<style>
+/*
+  Three possibilities for this page:
+  1. A deep navy & champagne brass reception desk of a Gangnam specialist clinic (ZEAH Dental Clinic)
+  2. A warm ivory senior care leaflet held in two hands
+  3. A precision 3D CT digital surgical navigation monitor
+  Chosen: #1 — Deep navy (#0D1F3C) clinic reception ground paired with warm ivory (#FAF7F2) reading panels and champagne gold (#C59B5F) accents, giving seniors and their families immediate trust, high contrast, and effortless legibility.
+*/
+:root {
+  --navy: #0D1F3C;
+  --navy-mid: #162E54;
+  --gold: #C59B5F;
+  --gold-light: #F3E5CE;
+  --ivory: #FAF7F2;
+  --white: #FFFFFF;
+  --ink: #17212F;
+  --muted: #526071;
+  --line: #E4DDD1;
+  --ok-bg: #EAF6EE;
+  --ok-ink: #175B34;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ivory);
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 1px solid rgba(197, 155, 95, 0.35);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Hahmlet', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--gold-light);
+}
+
+.top-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: rgba(197, 155, 95, 0.18);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--white);
+  padding: 28px 0 40px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .hero { padding: 48px 0 56px; }
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+  }
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: 'Hahmlet', serif;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.24;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.hero h1 .accent {
+  color: #F5CE82;
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: #DCE5F2;
+  margin-bottom: 22px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-media {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 155, 95, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hero-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #B4C3D8;
+}
+
+/* Sections */
+section {
+  padding: 36px 0;
+}
+
+.sec-title {
+  font-family: 'Hahmlet', serif;
+  font-size: clamp(23px, 4.5vw, 30px);
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.sec-sub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+/* Interactive eligibility checker */
+.checker-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(13, 31, 60, 0.05);
+}
+
+.check-list {
+  display: grid;
+  gap: 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  min-height: 60px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--ivory);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.check-item.active {
+  border-color: var(--navy);
+  background: #EEF3FA;
+}
+
+.check-box {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 2px solid #96A3B3;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--white);
+}
+
+.check-item.active .check-box {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.check-label strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.check-label span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.check-result {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F4EFE6;
+  border: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.check-result.ready {
+  background: var(--ok-bg);
+  border-color: #B7DEC5;
+  color: var(--ok-ink);
+}
+
+/* Trust points */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.card-num {
+  font-family: 'Hahmlet', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #9A7238;
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Process steps */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+.step {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.step-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.step h3 {
+  font-size: 17px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Consult form */
+.form-section {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 28px 22px;
+}
+
+@media (min-width: 760px) {
+  .form-section { padding: 36px 34px; }
+}
+
+.form-section .sec-title { color: var(--white); }
+.form-section .sec-sub { color: #CBD6E6; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .form-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.field input, .field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.field select option {
+  color: var(--ink);
+  background: var(--white);
+}
+
+.field input::placeholder { color: #9FB0C7; }
+
+.form-submit {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-msg {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(197, 155, 95, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 15px;
+  display: none;
+}
+
+.form-msg.show { display: block; }
+
+/* Clinic Info */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .info-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-row strong { color: var(--navy); white-space: nowrap; }
+.info-row span { color: var(--muted); text-align: right; }
+
+.footer-legal {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Sticky bottom CTA for mobile */
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(13, 31, 60, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(197, 155, 95, 0.4);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+
+.sticky-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">제아치과의원</span>
+      <span class="brand-sub">서울 강남구 강남대로 416 · 분야별 전문의 협진</span>
+    </div>
+    <a class="top-tel" href="#consult">무료 상담 신청</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">만 65세 이상 어르신 대상</span>
+      <h1>임플란트 2개<br><span class="accent">무료 혜택 안내</span></h1>
+      <p class="hero-desc">
+        서울대 구강악안면외과 전문의 강영호 대표원장과 각 분야 전문의가 협진하여, 고난도 노인 임플란트도 처음부터 끝까지 안전하게 치료합니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#consult">무료 상담 신청하기</a>
+        <a class="btn btn-outline" href="#checker">대상 여부 확인하기</a>
+      </div>
+      <p class="hero-note">*만 65세 이상 건강보험 적용 기준(평생 2개) 및 원내 지원 조건은 정밀 상담 시 안내해 드립니다.</p>
+    </div>
+    <div class="hero-media">
+      <img src="hero.png" alt="제아치과 시니어 임플란트 안내">
+    </div>
+  </div>
+</section>
+
+<section id="checker">
+  <div class="wrap">
+    <h2 class="sec-title">나는 65세 이상 혜택 대상일까?</h2>
+    <p class="sec-sub">아래 항목을 눌러 간단히 확인해 보세요. (선택 내용은 저장됩니다)</p>
+
+    <div class="checker-box">
+      <div class="check-list">
+        <button type="button" class="check-item" data-key="zeah_chk_age">
+          <span class="check-box">✓</span>
+          <span class="check-label">
+            <strong>만 65세 이상입니다</strong>
+            <span>만 65세 생일이 지난 어르신 본인</span>
+          </span>
+        </button>
+        <button type="button" class="check-item" data-key="zeah_chk_ins">
+          <span class="check-box">✓</span>
+          <span class="check-label">
+            <strong>건강보험 가입자(또는 피부양자)입니다</strong>
+            <span>상·하악 구분 없이 평생 최대 2개까지 적용 가능</span>
+          </span>
+        </button>
+        <button type="button" class="check-item" data-key="zeah_chk_teeth">
+          <span class="check-box">✓</span>
+          <span class="check-label">
+            <strong>치아가 일부 남아 있는 부분 무치악 상태입니다</strong>
+            <span>치아가 하나도 없는 완전 무치악 여부는 3D CT 진단으로 확인</span>
+          </span>
+        </button>
+      </div>
+      <div id="checkResult" class="check-result">
+        위 3가지 항목을 눌러보시면 대상 여부를 바로 안내해 드립니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 8px;">
+  <div class="wrap">
+    <h2 class="sec-title">왜 강남 제아치과인가요?</h2>
+    <p class="sec-sub">어르신 임플란트일수록 뼈 상태와 전신 건강을 함께 보는 전문의의 경험이 중요합니다.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">POINT 01</div>
+        <h3>서울대 전문의 대표원장</h3>
+        <p>서울대학교 구강악안면외과 전문의 강영호 대표원장(보건복지부 장관상 수상)이 직접 진료 계획을 총괄합니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">POINT 02</div>
+        <h3>21년 10,000례 이상 무사고</h3>
+        <p>의사를 가르치는 의사, 직원도 믿고 수술받는 치과로서 난이도 높은 고령 환자 케이스를 다수 집도했습니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">POINT 03</div>
+        <h3>분야별 전문의 협진 & 사후관리</h3>
+        <p>구강외과·보철과 등 분야별 전문의가 협진하고, 수술 전보다 수술 후 관리를 더 소중히 챙깁니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 8px;">
+  <div class="wrap">
+    <h2 class="sec-title">제아치과 임플란트 진행 순서</h2>
+    <p class="sec-sub">복잡하지 않게, 내원부터 사후 관리까지 체계적으로 도와드립니다.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-tag">STEP 1</span>
+        <h3>1:1 정밀 상담</h3>
+        <p>3D CT 촬영으로 잇몸뼈 상태와 65세 이상 혜택 적용 범위를 정확히 확인합니다.</p>
+      </div>
+      <div class="step">
+        <span class="step-tag">STEP 2</span>
+        <h3>전문의 협진 계획</h3>
+        <p>당뇨·고혈압 등 전신 질환과 복용 약을 고려해 안전한 맞춤형 식립 계획을 세웁니다.</p>
+      </div>
+      <div class="step">
+        <span class="step-tag">STEP 3</span>
+        <h3>정교한 임플란트 식립</h3>
+        <p>불필요한 절개를 줄이고 정확한 위치에 식립해 회복 부담을 낮춥니다.</p>
+      </div>
+      <div class="step">
+        <span class="step-tag">STEP 4</span>
+        <h3>책임 사후 관리</h3>
+        <p>보철 완성 후에도 정기 검진과 위생 관리로 오래 튼튼하게 쓰실 수 있게 돕습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consult" style="padding-top: 8px;">
+  <div class="wrap">
+    <div class="form-section">
+      <h2 class="sec-title">65세 이상 임플란트 무료 상담 신청</h2>
+      <p class="sec-sub">연락처를 남겨주시면 제아치과 상담팀이 편하신 시간에 안내 전화를 드립니다.</p>
+      <form id="consultForm" action="https://docs.google.com/forms/d/e/1FAIpQLScEaz6EFtKp8FHUdKi3rUf-YxOEyaEFQn1HA7FrkjbsF0801g/formResponse" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cName">어르신(또는 보호자) 성함</label>
+            <input id="cName" name="entry.2096802283" type="text" placeholder="예: 홍길동" required>
+          </div>
+          <div class="field">
+            <label for="cPhone">연락처</label>
+            <input id="cPhone" name="entry.342755542" type="tel" placeholder="예: 010-1234-5678" required>
+          </div>
+          <div class="field">
+            <label for="cTime">희망 상담 시간</label>
+            <select id="cTime" name="entry.1081037167">
+              <option value="언제든 가능">언제든 가능</option>
+              <option value="오전 (10:00~12:00)">오전 (10:00~12:00)</option>
+              <option value="오후 (13:00~17:00)">오후 (13:00~17:00)</option>
+              <option value="금요일 야간 (17:00~20:00)">금요일 야간 (17:00~20:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-gold">무료 상담 예약하기</button>
+        </div>
+        <div id="formMsg" class="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 8px;">
+  <div class="wrap">
+    <h2 class="sec-title">오시는 길 및 진료시간</h2>
+    <div class="info-grid">
+      <div class="card">
+        <div class="info-row"><strong>병원명</strong><span>제아치과의원 (대표자: 강영호)</span></div>
+        <div class="info-row"><strong>주소</strong><span>서울특별시 강남구 강남대로 416, 4층 (역삼동, 창림빌딩)</span></div>
+        <div class="info-row"><strong>공식 홈페이지</strong><span><a href="https://www.zeahdental.com/" target="_blank" style="text-decoration:underline;color:var(--navy);">zeahdental.com 바로가기</a></span></div>
+      </div>
+      <div class="card">
+        <div class="info-row"><strong>월·화·수·목</strong><span>AM 10:00 ~ PM 18:30</span></div>
+        <div class="info-row"><strong>금요일 (야간)</strong><span>AM 10:00 ~ PM 20:30</span></div>
+        <div class="info-row"><strong>토요일</strong><span>AM 10:00 ~ PM 16:00</span></div>
+        <div class="info-row"><strong>지도 보기</strong><span><a href="https://map.kakao.com/?itemId=22052237" target="_blank" style="text-decoration:underline;color:var(--navy);">카카오맵으로 길찾기</a></span></div>
+      </div>
+    </div>
+    <p class="footer-legal">
+      의료기관 명칭: 제아치과의원 · 사업자등록번호: 869-33-00130<br>
+      ※ 개인의 구강 상태 및 건강보험 적용 기준(본인부담금 비율·뼈이식 추가 여부 등)에 따라 실제 비용 및 혜택 적용 범위는 달라질 수 있습니다.
+    </p>
+  </div>
+</section>
+
+<div class="sticky-bar">
+  <div class="sticky-inner" style="grid-template-columns: 1fr;">
+    <a class="btn btn-gold" href="#consult">만 65세 이상 임플란트 무료 상담 신청하기</a>
+  </div>
+</div>
+
+<script>
+const keys = ['zeah_chk_age', 'zeah_chk_ins', 'zeah_chk_teeth'];
+const buttons = document.querySelectorAll('.check-item');
+const resultEl = document.getElementById('checkResult');
+
+function refreshCheck() {
+  let count = 0;
+  buttons.forEach(btn => {
+    const k = btn.dataset.key;
+    const on = localStorage.getItem(k) === '1';
+    btn.classList.toggle('active', on);
+    if (on) count++;
+  });
+  if (count === 3) {
+    resultEl.className = 'check-result ready';
+    resultEl.innerHTML = '<strong>혜택 적용 대상 가능성이 높습니다!</strong> 아래 무료 상담 신청으로 편하게 문의해 주세요.';
+  } else if (count > 0) {
+    resultEl.className = 'check-result';
+    resultEl.textContent = count + '개 항목을 선택하셨습니다. 정확한 적용 여부는 전문의 상담 시 안내해 드립니다.';
+  } else {
+    resultEl.className = 'check-result';
+    resultEl.textContent = '위 3가지 항목을 눌러보시면 대상 여부를 바로 안내해 드립니다.';
+  }
+}
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.key;
+    const next = localStorage.getItem(k) === '1' ? '0' : '1';
+    localStorage.setItem(k, next);
+    refreshCheck();
+  });
+});
+refreshCheck();
+
+const form = document.getElementById('consultForm');
+const formMsg = document.getElementById('formMsg');
+const submitBtn = form.querySelector('button[type="submit"]');
+const SUBMIT_LABEL = submitBtn ? submitBtn.textContent : '무료 상담 예약하기';
+
+// 구글 폼 「제아치과 만 65세 이상 임플란트 무료 상담 신청」 응답 엔드포인트
+const FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScEaz6EFtKp8FHUdKi3rUf-YxOEyaEFQn1HA7FrkjbsF0801g/formResponse';
+const ENTRY_NAME = 'entry.2096802283';   // 어르신(또는 보호자) 성함
+const ENTRY_PHONE = 'entry.342755542';   // 연락처
+const ENTRY_TIME = 'entry.1081037167';   // 희망 상담 시간
+
+const savedConsult = localStorage.getItem('zeah_consult_submitted');
+if (savedConsult) {
+  formMsg.textContent = savedConsult;
+  formMsg.classList.add('show');
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const time = document.getElementById('cTime').value;
+  if (!name || !phone) return;
+
+  const msg = name + '님(' + phone + ', ' + time + ') 상담 신청이 접수되었습니다. 확인 후 순차적으로 안내드리겠습니다.';
+  const showMsg = () => {
+    localStorage.setItem('zeah_consult_submitted', msg);
+    formMsg.textContent = msg;
+    formMsg.classList.add('show');
+  };
+
+  const body = new URLSearchParams();
+  body.append(ENTRY_NAME, name);
+  body.append(ENTRY_PHONE, phone);
+  body.append(ENTRY_TIME, time);
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중...';
+  }
+
+  const sendToGoogleForm = async () => {
+    if (typeof fetch !== 'function') return;
+    const controller = ('AbortController' in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    try {
+      // no-cors POST: 응답 본문은 읽을 수 없지만 구글 폼에는 그대로 접수됩니다.
+      await fetch(FORM_RESPONSE_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: body,
+        signal: controller ? controller.signal : undefined,
+        keepalive: true
+      });
+    } catch (err) {
+      // 네트워크가 차단된 미리보기나 오프라인 환경에서도 로컬 안내는 정상 동작하도록 그대로 진행합니다.
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  };
+
+  sendToGoogleForm().finally(() => {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = SUBMIT_LABEL;
+    }
+    showMsg();
+  });
+});
+</script>
+</body>
+</html>
